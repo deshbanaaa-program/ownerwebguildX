@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7SECRET - Owner Panel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            background: rgba(30, 30, 30, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.7), 0 0 15px rgba(255, 215, 0, 0.3);
+            border: 1px solid #444;
+        }
+        h1, h2, h3 {
+            text-align: center;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px gold, 0 0 20px gold;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+        h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(45deg, #fff, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #bbb;
+            font-weight: 300;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            background: #333;
+            border: 1px solid #555;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: gold;
+            box-shadow: 0 0 10px gold;
+        }
+        button {
+            background: linear-gradient(45deg, #444, #222);
+            color: gold;
+            border: 1px solid gold;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            text-shadow: 0 0 5px gold;
+            margin-top: 10px;
+        }
+        button:hover {
+            background: gold;
+            color: #222;
+            box-shadow: 0 0 20px gold;
+        }
+        .card {
+            background: #262626;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #444;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #444;
+        }
+        th {
+            color: gold;
+        }
+        .hidden {
+            display: none;
+        }
+        .online-item {
+            background: #333;
+            padding: 5px 10px;
+            border-radius: 20px;
+            display: inline-block;
+            margin: 5px;
+            border: 1px solid gold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="app">
+        <!-- Halaman Login Owner -->
+        <div id="loginOwner" class="card">
+            <h1>👑 OWNER PANEL</h1>
+            <h3>Login Owner</h3>
+            <div class="form-group">
+                <label>Nama</label>
+                <input type="text" id="ownerName" placeholder="Masukkan nama">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="ownerPassword" placeholder="Masukkan password">
+            </div>
+            <button onclick="ownerLogin()">MASUK</button>
+        </div>
+
+        <!-- Halaman Dashboard Owner -->
+        <div id="dashboardOwner" class="hidden">
+            <h2>Selamat datang, Owner!</h2>
+
+            <!-- Tambah Member Baru -->
+            <div class="card">
+                <h3>Tambah Member Baru</h3>
+                <div class="form-group">
+                    <label>ID Free Fire</label>
+                    <input type="text" id="newId" placeholder="ID FF">
+                </div>
+                <div class="form-group">
+                    <label>Nama</label>
+                    <input type="text" id="newName" placeholder="Nama">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="text" id="newPassword" placeholder="Password">
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="newStatus">
+                        <option value="Member">Member</option>
+                        <option value="Kapten guild">Kapten guild</option>
+                        <option value="Officer">Officer</option>
+                    </select>
+                </div>
+                <button onclick="addMember()">Tambah Member</button>
+            </div>
+
+            <!-- Daftar Member Online -->
+            <div class="card">
+                <h3>Member Online Saat Ini</h3>
+                <div id="onlineListOwner"></div>
+            </div>
+
+            <!-- Log Chat (siapa yang chat, tanpa isi) -->
+            <div class="card">
+                <h3>Log Chat (Pengirim)</h3>
+                <div id="chatLog"></div>
+            </div>
+
+            <!-- Buat Pengumuman -->
+            <div class="card">
+                <h3>Buat Pengumuman</h3>
+                <div class="form-group">
+                    <label>Judul</label>
+                    <input type="text" id="announceTitle" placeholder="Judul">
+                </div>
+                <div class="form-group">
+                    <label>Isi Pengumuman</label>
+                    <textarea id="announceContent" rows="4" placeholder="Isi..."></textarea>
+                </div>
+                <button onclick="sendAnnouncement()">Kirim Pengumuman</button>
+            </div>
+
+            <!-- Daftar Semua Member -->
+            <div class="card">
+                <h3>Daftar Semua Member</h3>
+                <table id="memberTable">
+                    <thead>
+                        <tr><th>ID</th><th>Nama</th><th>Status</th></tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data members sudah di localStorage dari index.html
+
+        function ownerLogin() {
+            const name = document.getElementById('ownerName').value.trim();
+            const pass = document.getElementById('ownerPassword').value.trim();
+            if (name === 'Putra' && pass === '2012') {
+                document.getElementById('loginOwner').classList.add('hidden');
+                document.getElementById('dashboardOwner').classList.remove('hidden');
+                loadOwnerData();
+                // Refresh data
+                setInterval(loadOwnerData, 5000);
+            } else {
+                alert('Nama atau password salah!');
+            }
+        }
+
+        function loadOwnerData() {
+            loadOnlineUsers();
+            loadChatLog();
+            loadMemberTable();
+        }
+
+        // Tampilkan online users
+        function loadOnlineUsers() {
+            let online = JSON.parse(localStorage.getItem('onlineUsers')) || [];
+            // Filter yang masih aktif (10 detik)
+            const now = Date.now();
+            online = online.filter(u => now - u.lastSeen < 10000);
+            const container = document.getElementById('onlineListOwner');
+            container.innerHTML = '';
+            if (online.length === 0) {
+                container.innerHTML = '<p>Tidak ada member online.</p>';
+            } else {
+                online.forEach(u => {
+                    const span = document.createElement('span');
+                    span.className = 'online-item';
+                    span.innerText = u.name;
+                    container.appendChild(span);
+                });
+            }
+        }
+
+        // Tampilkan log chat (hanya pengirim, tanpa isi)
+        function loadChatLog() {
+            const chats = JSON.parse(localStorage.getItem('chats')) || [];
+            const uniqueSenders = [];
+            const seen = new Set();
+            chats.forEach(chat => {
+                if (!seen.has(chat.fromId)) {
+                    seen.add(chat.fromId);
+                    uniqueSenders.push(chat.fromName);
+                }
+            });
+            const container = document.getElementById('chatLog');
+            container.innerHTML = '';
+            if (uniqueSenders.length === 0) {
+                container.innerHTML = '<p>Belum ada chat.</p>';
+            } else {
+                uniqueSenders.forEach(name => {
+                    const p = document.createElement('p');
+                    p.innerText = `📨 ${name} pernah mengirim pesan.`;
+                    container.appendChild(p);
+                });
+            }
+        }
+
+        // Tampilkan semua member
+        function loadMemberTable() {
+            const members = JSON.parse(localStorage.getItem('members')) || [];
+            const tbody = document.querySelector('#memberTable tbody');
+            tbody.innerHTML = '';
+            members.forEach(m => {
+                const row = document.createElement('tr');
+                row.innerHTML = `<td>${m.id}</td><td>${m.name || '-'}</td><td>${m.status}</td>`;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Tambah member baru
+        function addMember() {
+            const id = document.getElementById('newId').value.trim();
+            const name = document.getElementById('newName').value.trim();
+            const password = document.getElementById('newPassword').value.trim();
+            const status = document.getElementById('newStatus').value;
+
+            if (!id || !name || !password) {
+                alert('ID, Nama, dan Password harus diisi!');
+                return;
+            }
+
+            let members = JSON.parse(localStorage.getItem('members')) || [];
+            // Cek apakah ID sudah ada
+            if (members.some(m => m.id === id)) {
+                alert('ID sudah terdaftar!');
+                return;
+            }
+
+            members.push({ id, name, status, password });
+            localStorage.setItem('members', JSON.stringify(members));
+            alert('Member berhasil ditambahkan!');
+            // Reset form
+            document.getElementById('newId').value = '';
+            document.getElementById('newName').value = '';
+            document.getElementById('newPassword').value = '';
+            loadMemberTable();
+        }
+
+        // Kirim pengumuman
+        function sendAnnouncement() {
+            const title = document.getElementById('announceTitle').value.trim();
+            const content = document.getElementById('announceContent').value.trim();
+            if (!title || !content) {
+                alert('Judul dan isi harus diisi!');
+                return;
+            }
+
+            const announcements = JSON.parse(localStorage.getItem('announcements')) || [];
+            announcements.push({
+                title,
+                content,
+                date: new Date().toLocaleString()
+            });
+            localStorage.setItem('announcements', JSON.stringify(announcements));
+            alert('Pengumuman terkirim!');
+            document.getElementById('announceTitle').value = '';
+            document.getElementById('announceContent').value = '';
+        }
+    </script>
+</body>
+</html>
